@@ -1,0 +1,576 @@
+% Question 1.4 - Dotun Ale
+\subsection{}
+\subsection*{Question 1.4.1}
+
+\subsubsection*{(a)}
+
+Let
+\[
+u = \begin{bmatrix} \alpha_1 \\ \alpha_2 \end{bmatrix}, \qquad
+u^{\perp} = \begin{bmatrix} -\alpha_2 \\ \alpha_1 \end{bmatrix},
+\]
+where $u$ is a unit vector, so $\|u\| = 1$, i.e.\ $\alpha_1^2 + \alpha_2^2 = 1$.
+Then $u^{\perp}$ is also a unit vector, and $\{u, u^{\perp}\}$ is an orthonormal basis of $\mathbb{R}^2$.
+
+When reflecting, $u^{\perp}$ stays the same and $u$ reverses direction.
+So for any vector $v$,
+\[
+T(v) = (v \cdot u^{\perp})\,u^{\perp} - (v \cdot u)\,u.
+\]
+
+\paragraph*{Image of $e_1$.}
+Let $e_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$.
+
+Component along $u$:
+\[
+e_1 \cdot u = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \cdot
+\begin{bmatrix} \alpha_1 \\ \alpha_2 \end{bmatrix} = \alpha_1,
+\qquad
+(e_1 \cdot u)\,u = \alpha_1 \begin{bmatrix} \alpha_1 \\ \alpha_2 \end{bmatrix}
+= \begin{bmatrix} \alpha_1^2 \\ \alpha_1 \alpha_2 \end{bmatrix}.
+\]
+
+Component along $u^{\perp}$:
+\[
+e_1 \cdot u^{\perp} = -\alpha_2,
+\qquad
+(e_1 \cdot u^{\perp})\,u^{\perp} = -\alpha_2 \begin{bmatrix} -\alpha_2 \\ \alpha_1 \end{bmatrix}
+= \begin{bmatrix} \alpha_2^2 \\ -\alpha_1 \alpha_2 \end{bmatrix}.
+\]
+
+Therefore
+\begin{align*}
+T(e_1) &= (e_1 \cdot u^{\perp})\,u^{\perp} - (e_1 \cdot u)\,u \\
+&= \begin{bmatrix} \alpha_2^2 \\ -\alpha_1 \alpha_2 \end{bmatrix}
+ - \begin{bmatrix} \alpha_1^2 \\ \alpha_1 \alpha_2 \end{bmatrix} \\
+&= \begin{bmatrix} \alpha_2^2 - \alpha_1^2 \\ -2\alpha_1 \alpha_2 \end{bmatrix}
+ = \begin{bmatrix} 1 - 2\alpha_1^2 \\ -2\alpha_1 \alpha_2 \end{bmatrix},
+\end{align*}
+using $\alpha_1^2 + \alpha_2^2 = 1$.
+
+\paragraph*{Image of $e_2$.}
+Let $e_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$.
+
+Component along $u$:
+\[
+e_2 \cdot u = \alpha_2,
+\qquad
+(e_2 \cdot u)\,u = \alpha_2 \begin{bmatrix} \alpha_1 \\ \alpha_2 \end{bmatrix}
+= \begin{bmatrix} \alpha_1 \alpha_2 \\ \alpha_2^2 \end{bmatrix}.
+\]
+
+Component along $u^{\perp}$:
+\[
+e_2 \cdot u^{\perp} = \alpha_1,
+\qquad
+(e_2 \cdot u^{\perp})\,u^{\perp} = \alpha_1 \begin{bmatrix} -\alpha_2 \\ \alpha_1 \end{bmatrix}
+= \begin{bmatrix} -\alpha_1 \alpha_2 \\ \alpha_1^2 \end{bmatrix}.
+\]
+
+Therefore
+\begin{align*}
+T(e_2) &= \begin{bmatrix} -\alpha_1 \alpha_2 \\ \alpha_1^2 \end{bmatrix}
+ - \begin{bmatrix} \alpha_1 \alpha_2 \\ \alpha_2^2 \end{bmatrix} \\
+&= \begin{bmatrix} -2\alpha_1 \alpha_2 \\ \alpha_1^2 - \alpha_2^2 \end{bmatrix}
+ = \begin{bmatrix} -2\alpha_1 \alpha_2 \\ 1 - 2\alpha_2^2 \end{bmatrix},
+\end{align*}
+again using $\alpha_1^2 + \alpha_2^2 = 1$.
+
+\paragraph*{The matrix $Q$.}
+\[
+Q = \begin{bmatrix} T(e_1) & T(e_2) \end{bmatrix}
+= \begin{bmatrix}
+1 - 2\alpha_1^2 & -2\alpha_1 \alpha_2 \\
+-2\alpha_1 \alpha_2 & 1 - 2\alpha_2^2
+\end{bmatrix}.
+\]
+
+\subsubsection*{(b)}
+
+We show that $Q = I - 2uu^{T}$.
+
+First compute the outer product:
+\[
+uu^{T} = \begin{bmatrix} \alpha_1 \\ \alpha_2 \end{bmatrix}
+\begin{bmatrix} \alpha_1 & \alpha_2 \end{bmatrix}
+= \begin{bmatrix}
+\alpha_1^2 & \alpha_1 \alpha_2 \\
+\alpha_1 \alpha_2 & \alpha_2^2
+\end{bmatrix}.
+\]
+
+Then
+\[
+2uu^{T} = \begin{bmatrix}
+2\alpha_1^2 & 2\alpha_1 \alpha_2 \\
+2\alpha_1 \alpha_2 & 2\alpha_2^2
+\end{bmatrix}.
+\]
+
+Therefore
+\begin{align*}
+I - 2uu^{T}
+&= \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+ - \begin{bmatrix}
+ 2\alpha_1^2 & 2\alpha_1 \alpha_2 \\
+ 2\alpha_1 \alpha_2 & 2\alpha_2^2
+ \end{bmatrix} \\
+&= \begin{bmatrix}
+ 1 - 2\alpha_1^2 & -2\alpha_1 \alpha_2 \\
+ -2\alpha_1 \alpha_2 & 1 - 2\alpha_2^2
+ \end{bmatrix}
+ = Q,
+\end{align*}
+which matches the matrix found in part (a). 
+\medskip
+\subsection*{Question 1.4.2}
+
+\subsubsection*{(a)}
+
+Let $u = \begin{bmatrix} 3/5 \\ 4/5 \end{bmatrix}$, so $\alpha_1 = \tfrac{3}{5}$ and $\alpha_2 = \tfrac{4}{5}$. Using
+\[
+Q = \begin{bmatrix}
+1 - 2\alpha_1^2 & -2\alpha_1 \alpha_2 \\
+-2\alpha_1 \alpha_2 & 1 - 2\alpha_2^2
+\end{bmatrix},
+\]
+we get
+\begin{align*}
+Q &= \begin{bmatrix}
+1 - 2\left(\tfrac{3}{5}\right)^2 & -2\left(\tfrac{3}{5}\right)\left(\tfrac{4}{5}\right) \\
+-2\left(\tfrac{3}{5}\right)\left(\tfrac{4}{5}\right) & 1 - 2\left(\tfrac{4}{5}\right)^2
+\end{bmatrix} \\
+&= \begin{bmatrix}
+1 - 2\cdot\tfrac{9}{25} & -\tfrac{24}{25} \\
+-\tfrac{24}{25} & 1 - 2\cdot\tfrac{16}{25}
+\end{bmatrix} \\
+&= \begin{bmatrix}
+\tfrac{7}{25} & -\tfrac{24}{25} \\
+-\tfrac{24}{25} & -\tfrac{7}{25}
+\end{bmatrix}.
+\end{align*}
+
+\subsubsection*{(b)}
+
+Let $x = \begin{bmatrix} 5 \\ 5 \end{bmatrix}$ and $y = \begin{bmatrix} 1 \\ 7 \end{bmatrix}$, and take
+\[
+u = \frac{x - y}{\lVert x - y \rVert}.
+\]
+
+First,
+\[
+x - y = \begin{bmatrix} 5 \\ 5 \end{bmatrix} - \begin{bmatrix} 1 \\ 7 \end{bmatrix}
+= \begin{bmatrix} 4 \\ -2 \end{bmatrix},
+\qquad
+\lVert x - y \rVert = \sqrt{4^2 + (-2)^2} = \sqrt{20}.
+\]
+
+Hence
+\[
+u = \frac{1}{\sqrt{20}} \begin{bmatrix} 4 \\ -2 \end{bmatrix}
+= \begin{bmatrix} 4/\sqrt{20} \\ -2/\sqrt{20} \end{bmatrix},
+\]
+so $\alpha_1 = \dfrac{4}{\sqrt{20}}$ and $\alpha_2 = -\dfrac{2}{\sqrt{20}}$.
+
+Substituting into $Q$:
+\begin{align*}
+Q &= \begin{bmatrix}
+1 - 2\left(\tfrac{4}{\sqrt{20}}\right)^2 & -2\left(\tfrac{4}{\sqrt{20}}\right)\left(\tfrac{-2}{\sqrt{20}}\right) \\
+-2\left(\tfrac{4}{\sqrt{20}}\right)\left(\tfrac{-2}{\sqrt{20}}\right) & 1 - 2\left(\tfrac{-2}{\sqrt{20}}\right)^2
+\end{bmatrix} \\
+&= \begin{bmatrix}
+-\tfrac{3}{5} & \tfrac{4}{5} \\
+\tfrac{4}{5} & \tfrac{3}{5}
+\end{bmatrix}.
+\end{align*}
+\medskip
+\subsection*{Question 1.4.3}
+
+Let $Q = I - 2uu^{T}$ be a Householder matrix, where $u$ is a unit vector, so $u^{T}u = 1$.
+
+\subsubsection*{(a) $Q$ is symmetric}
+
+We need to show that $Q^{T} = Q$. Recall that $(AB)^{T} = B^{T}A^{T}$, so
+\[
+(uu^{T})^{T} = (u^{T})^{T}u^{T} = uu^{T}.
+\]
+Also $I^{T} = I$. Therefore
+\begin{align*}
+Q^{T} &= \left(I - 2uu^{T}\right)^{T} \\
+&= I^{T} - 2\left(uu^{T}\right)^{T} \\
+&= I - 2uu^{T} \\
+&= Q.
+\end{align*}
+
+\subsubsection*{(b) $Q$ is orthogonal}
+
+A matrix $Q$ is orthogonal if $Q^{T}Q = I$.
+
+Substitute $Q^{T} = Q$ (from part (a)) and $Q = I - 2uu^{T}$. Then
+\begin{align*}
+Q^{T}Q &= \left(I - 2uu^{T}\right)\left(I - 2uu^{T}\right) \\
+&= I^{2} - 2uu^{T} - 2uu^{T} + 4(uu^{T})(uu^{T}) \\
+&= I - 4uu^{T} + 4u\,(u^{T}u)\,u^{T}.
+\end{align*}
+Because $u$ is a unit vector, $u^{T}u = 1$, so
+\begin{align*}
+Q^{T}Q &= I - 4uu^{T} + 4u(1)u^{T} \\
+&= I - 4uu^{T} + 4uu^{T} \\
+&= I.
+\end{align*}
+Hence $Q$ is orthogonal.
+
+\subsubsection*{(c) $Q^{2} = I$}
+
+\begin{align*}
+Q^{2} &= \left(I - 2uu^{T}\right)\left(I - 2uu^{T}\right) \\
+&= I^{2} - 2uu^{T} - 2uu^{T} + 4u\,(u^{T}u)\,u^{T} \\
+&= I - 4uu^{T} + 4uu^{T} \\
+&= I,
+\end{align*}
+using $u^{T}u = 1$.
+\medskip
+\subsection*{Question 1.4.4}
+
+Let $Q = I - 2uu^{T}$ be the Householder matrix for the unit vector $u$, so $u^{T}u = 1$. For any vector $v$,
+\[
+Qv = \left(I - 2uu^{T}\right)v = v - 2uu^{T}v.
+\]
+
+\subsubsection*{(a) $v \in \operatorname{span}\{u\}$}
+
+Since $v$ is in $\operatorname{span}\{u\}$, we can write $v = cu$ for some scalar $c$. Then
+\begin{align*}
+Qv &= cu - 2uu^{T}(cu) \\
+&= cu - c\left(2u\,u^{T}u\right) \\
+&= cu - c(2u) \\
+&= cu - 2cu \\
+&= -cu \\
+&= -v,
+\end{align*}
+using $u^{T}u = 1$.
+
+\subsubsection*{(b) $v \cdot u = 0$}
+
+Here $u^{T}v = u \cdot v = 0$, so
+\begin{align*}
+Qv &= \left(I - 2uu^{T}\right)v \\
+&= v - 2uu^{T}v \\
+&= v - 2u\,(u \cdot v) \\
+&= v - 2u(0) \\
+&= v.
+\end{align*}
+\medskip
+\subsection*{Question 1.4.5}
+
+\textbf{Proof.} Let $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$ with $\mathbf{x} \neq \mathbf{y}$ and $\|\mathbf{x}\| = \|\mathbf{y}\|$, and define
+\[
+\mathbf{u} = \frac{\mathbf{x} - \mathbf{y}}{\|\mathbf{x} - \mathbf{y}\|}.
+\]
+Then $\mathbf{u}$ is a unit vector by construction, so $Q = I - 2\mathbf{u}\mathbf{u}^T$ is a Householder matrix. Applying $Q$ to $\mathbf{x}$, we obtain
+\begin{align*}
+Q\mathbf{x} &= (I - 2\mathbf{u}\mathbf{u}^T)\mathbf{x} \\
+&= \mathbf{x} - 2\mathbf{u}\mathbf{u}^T\mathbf{x} \\
+&= \mathbf{x} - 2\left(\frac{\mathbf{x} - \mathbf{y}}{\|\mathbf{x} - \mathbf{y}\|}\right)\left(\frac{\mathbf{x} - \mathbf{y}}{\|\mathbf{x} - \mathbf{y}\|}\right)^T \mathbf{x} \\
+&= \mathbf{x} - \frac{2(\mathbf{x} - \mathbf{y})(\mathbf{x}^T - \mathbf{y}^T)\mathbf{x}}{\|\mathbf{x} - \mathbf{y}\|^2} \\
+&= \mathbf{x} - \frac{2(\mathbf{x} - \mathbf{y})(\mathbf{x}^T\mathbf{x} - \mathbf{y}^T\mathbf{x})}{\|\mathbf{x}\|^2 - 2\mathbf{x}^T\mathbf{y} + \|\mathbf{y}\|^2}.
+\end{align*}
+Since $\mathbf{x}^T\mathbf{x} = \|\mathbf{x}\|^2$, $\mathbf{y}^T\mathbf{x} = \mathbf{x}^T\mathbf{y}$, and $\|\mathbf{y}\|^2 = \|\mathbf{x}\|^2$ (because $\|\mathbf{x}\| = \|\mathbf{y}\|$), this simplifies to
+\begin{align*}
+Q\mathbf{x} &= \mathbf{x} - \frac{2(\mathbf{x} - \mathbf{y})(\|\mathbf{x}\|^2 - \mathbf{x}^T\mathbf{y})}{2\|\mathbf{x}\|^2 - 2\mathbf{x}^T\mathbf{y}} \\
+&= \mathbf{x} - \frac{2(\mathbf{x} - \mathbf{y})(\|\mathbf{x}\|^2 - \mathbf{x}^T\mathbf{y})}{2(\|\mathbf{x}\|^2 - \mathbf{x}^T\mathbf{y})} \\
+&= \mathbf{x} - (\mathbf{x} - \mathbf{y}) \\
+&= \mathbf{y}.
+\end{align*}
+The cancellation is valid because $\mathbf{x} \neq \mathbf{y}$ guarantees $\|\mathbf{x} - \mathbf{y}\|^2 = 2(\|\mathbf{x}\|^2 - \mathbf{x}^T\mathbf{y}) \neq 0$. Thus, $Q\mathbf{x} = \mathbf{y}$. $\blacksquare$
+
+\bigskip
+
+\textbf{Numerical Verification.} Let
+\[
+\mathbf{x} = \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}
+\qquad \text{and} \qquad
+\mathbf{y} = \begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix}.
+\]
+Notice that $\|\mathbf{x}\| = \sqrt{1^2 + 2^2 + 2^2} = 3 = \|\mathbf{y}\|$.
+
+\begin{enumerate}
+    \item \textbf{Compute the unit vector $\mathbf{u}$:}
+    \[
+    \mathbf{x} - \mathbf{y} = \begin{bmatrix} -2 \\ 2 \\ 2 \end{bmatrix}, \qquad
+    \|\mathbf{x} - \mathbf{y}\| = \sqrt{(-2)^2 + 2^2 + 2^2} = \sqrt{12},
+    \]
+    so
+    \[
+    \mathbf{u} = \frac{1}{\sqrt{12}} \begin{bmatrix} -2 \\ 2 \\ 2 \end{bmatrix}.
+    \]
+
+    \item \textbf{Construct the Householder matrix $Q$:}
+    \[
+    \mathbf{u}\mathbf{u}^T = \frac{1}{12} \begin{bmatrix} -2 \\ 2 \\ 2 \end{bmatrix} \begin{bmatrix} -2 & 2 & 2 \end{bmatrix}
+    = \frac{1}{12} \begin{bmatrix} 4 & -4 & -4 \\ -4 & 4 & 4 \\ -4 & 4 & 4 \end{bmatrix}.
+    \]
+    Thus,
+    \[
+    Q = I - 2\mathbf{u}\mathbf{u}^T
+    = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+    - \frac{1}{6} \begin{bmatrix} 4 & -4 & -4 \\ -4 & 4 & 4 \\ -4 & 4 & 4 \end{bmatrix}
+    = \begin{bmatrix} \frac{1}{3} & \frac{2}{3} & \frac{2}{3} \\ \frac{2}{3} & \frac{1}{3} & -\frac{2}{3} \\ \frac{2}{3} & -\frac{2}{3} & \frac{1}{3} \end{bmatrix}.
+    \]
+
+    \item \textbf{Verify that $Q\mathbf{x} = \mathbf{y}$:}
+    \[
+    Q\mathbf{x}
+    = \begin{bmatrix} \frac{1}{3} & \frac{2}{3} & \frac{2}{3} \\ \frac{2}{3} & \frac{1}{3} & -\frac{2}{3} \\ \frac{2}{3} & -\frac{2}{3} & \frac{1}{3} \end{bmatrix} \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}
+    = \begin{bmatrix} \frac{1}{3}(1) + \frac{2}{3}(2) + \frac{2}{3}(2) \\ \frac{2}{3}(1) + \frac{1}{3}(2) - \frac{2}{3}(2) \\ \frac{2}{3}(1) - \frac{2}{3}(2) + \frac{1}{3}(2) \end{bmatrix}
+    = \begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix}
+    = \mathbf{y}.
+    \]
+\end{enumerate}
+\medskip
+\subsection*{Question 1.4.6}
+
+\textbf{Setup.} Let
+$x = \begin{bmatrix} a_{21} \\ a_{31} \\ a_{41} \end{bmatrix}$ and
+$y = \begin{bmatrix} \pm\|x\| \\ 0 \\ 0 \end{bmatrix}$, and let $u = \dfrac{x - y}{\|x - y\|}$.
+Let $Q_1 = I - 2uu^{T}$ be the corresponding Householder matrix, with entries $q_{ij}$, and
+\[
+H_1 = \begin{bmatrix} 1 & 0 \\ 0 & Q_1 \end{bmatrix}
+= \begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & q_{11} & q_{12} & q_{13} \\
+0 & q_{21} & q_{22} & q_{23} \\
+0 & q_{31} & q_{32} & q_{33}
+\end{bmatrix}.
+\]
+
+\subsubsection*{(a)}
+
+From 1.4.3, $Q_1$ is orthogonal and symmetric, so $Q_1^{T}Q_1 = I$ and $Q_1^{T} = Q_1$.
+
+\paragraph*{$H_1$ is orthogonal.} We check that $H_1^{T}H_1 = I$. Here
+\[
+H_1^{T} = \begin{bmatrix} 1 & 0 \\ 0 & Q_1^{T} \end{bmatrix},
+\]
+so
+\[
+H_1^{T}H_1
+= \begin{bmatrix} 1 & 0 \\ 0 & Q_1^{T} \end{bmatrix}
+\begin{bmatrix} 1 & 0 \\ 0 & Q_1 \end{bmatrix}
+= \begin{bmatrix} 1 & 0 \\ 0 & Q_1^{T}Q_1 \end{bmatrix}
+= \begin{bmatrix} 1 & 0 \\ 0 & I \end{bmatrix}
+= I.
+\]
+Therefore $H_1$ is orthogonal.
+
+\paragraph*{$H_1$ is symmetric.} Since $Q_1^{T} = Q_1$ (from 1.4.3),
+\[
+H_1^{T} = \begin{bmatrix} 1 & 0 \\ 0 & Q_1^{T} \end{bmatrix}
+= \begin{bmatrix} 1 & 0 \\ 0 & Q_1 \end{bmatrix} = H_1.
+\]
+Therefore $H_1$ is symmetric.
+
+\subsubsection*{(b)}
+
+Since $H_1$ is orthogonal and symmetric,
+\[
+H_1^{-1} = H_1^{T} = H_1.
+\]
+Hence
+\[
+A_1 = H_1 A H_1 = H_1 A H_1^{-1},
+\]
+which is a similarity transformation. Explicitly,
+\begin{align*}
+\det(A_1 - \lambda I) &= \det\!\left(H_1 A H_1^{-1} - \lambda H_1 H_1^{-1}\right) \\
+&= \det\!\left(H_1 (A - \lambda I) H_1^{-1}\right) \\
+&= \det(H_1)\,\det(A - \lambda I)\,\det(H_1)^{-1} \\
+&= \det(A - \lambda I).
+\end{align*}
+So $A_1$ and $A$ have the same characteristic polynomial, and therefore the same eigenvalues.
+
+\subsubsection*{(c)}
+
+We have $A_1 = H_1 A H_1$. First compute $H_1 A$, where $A = (a_{ij})$.
+
+\paragraph*{First column of $H_1A$.} The first row of $H_1$ is $\begin{bmatrix} 1 & 0 & 0 & 0 \end{bmatrix}$, so the first entry of the first column is $a_{11}$. The remaining three entries are $Q_1 x$, so
+\[
+\text{first column of } H_1A
+= \begin{bmatrix}
+a_{11} \\
+q_{11}a_{21} + q_{12}a_{31} + q_{13}a_{41} \\
+q_{21}a_{21} + q_{22}a_{31} + q_{23}a_{41} \\
+q_{31}a_{21} + q_{32}a_{31} + q_{33}a_{41}
+\end{bmatrix}
+= \begin{bmatrix} a_{11} \\ Q_1 x \end{bmatrix}.
+\]
+Since $\|x\| = \|y\|$ and $x \neq y$, we know from 1.4.5 that $Q_1 x = y$. Therefore
+\[
+H_1 A = \begin{bmatrix}
+a_{11} & \star & \star & \star \\
+\pm\|x\| & \star & \star & \star \\
+0 & \star & \star & \star \\
+0 & \star & \star & \star
+\end{bmatrix}.
+\]
+
+\paragraph*{Multiplying by $H_1$ on the right.} The first column of $H_1$ is $\begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \end{bmatrix}$, so the first column of $(H_1A)H_1$ is
+\[
+(H_1A)\begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \end{bmatrix} = \text{first column of } H_1A.
+\]
+So multiplying by $H_1$ on the right does not change the first column of $H_1A$. Therefore
+\[
+A_1 = H_1AH_1 = \begin{bmatrix}
+a_{11} & b_{12} & b_{13} & b_{14} \\
+\pm\|x\| & b_{22} & b_{23} & b_{24} \\
+0 & b_{32} & b_{33} & b_{34} \\
+0 & b_{42} & b_{43} & b_{44}
+\end{bmatrix}.
+\]
+\medskip
+\subsubsection*{(d)}
+
+We reduce
+\[
+A = \begin{bmatrix}
+1 & 1 & -1 & 4 \\
+-2 & -1 & -5 & -1 \\
+4 & -3 & 0 & 2 \\
+4 & 2 & 3 & 1
+\end{bmatrix}
+\]
+to upper Hessenberg form using Householder reflections, $A_k = H_k A_{k-1} H_k^{T}$ with $A_0 = A$. Decimals are rounded to four places.
+
+\paragraph*{Step 1: first column.}
+Take the part of the first column below the diagonal:
+\[
+x = \begin{bmatrix} -2 \\ 4 \\ 4 \end{bmatrix},
+\qquad
+\|x\| = \sqrt{(-2)^2 + 4^2 + 4^2} = \sqrt{36} = 6.
+\]
+Choose $y = \begin{bmatrix} -6 \\ 0 \\ 0 \end{bmatrix}$, so that $\|y\| = \|x\|$ (the sign matches the negative first entry of $x$). Then
+\[
+x - y = \begin{bmatrix} 4 \\ 4 \\ 4 \end{bmatrix},
+\qquad
+\|x - y\| = \sqrt{48},
+\qquad
+u_1 = \frac{x - y}{\|x - y\|}
+= \begin{bmatrix} \tfrac{1}{\sqrt{3}} \\ \tfrac{1}{\sqrt{3}} \\ \tfrac{1}{\sqrt{3}} \end{bmatrix}.
+\]
+
+The Householder matrix is
+\[
+Q_1 = I - 2u_1u_1^{T}
+= \begin{bmatrix}
+\tfrac{1}{3} & -\tfrac{2}{3} & -\tfrac{2}{3} \\
+-\tfrac{2}{3} & \tfrac{1}{3} & -\tfrac{2}{3} \\
+-\tfrac{2}{3} & -\tfrac{2}{3} & \tfrac{1}{3}
+\end{bmatrix},
+\qquad
+H_1 = \begin{bmatrix} 1 & 0 \\ 0 & Q_1 \end{bmatrix}
+= \begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \tfrac{1}{3} & -\tfrac{2}{3} & -\tfrac{2}{3} \\
+0 & -\tfrac{2}{3} & \tfrac{1}{3} & -\tfrac{2}{3} \\
+0 & -\tfrac{2}{3} & -\tfrac{2}{3} & \tfrac{1}{3}
+\end{bmatrix}.
+\]
+
+Then
+\begin{align*}
+A_1 = H_1 A H_1^{T}
+&= \begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \tfrac{1}{3} & -\tfrac{2}{3} & -\tfrac{2}{3} \\
+0 & -\tfrac{2}{3} & \tfrac{1}{3} & -\tfrac{2}{3} \\
+0 & -\tfrac{2}{3} & -\tfrac{2}{3} & \tfrac{1}{3}
+\end{bmatrix}
+\begin{bmatrix}
+1 & 1 & -1 & 4 \\
+-2 & -1 & -5 & -1 \\
+4 & -3 & 0 & 2 \\
+4 & 2 & 3 & 1
+\end{bmatrix} \\
+&\qquad \cdot
+\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \tfrac{1}{3} & -\tfrac{2}{3} & -\tfrac{2}{3} \\
+0 & -\tfrac{2}{3} & \tfrac{1}{3} & -\tfrac{2}{3} \\
+0 & -\tfrac{2}{3} & -\tfrac{2}{3} & \tfrac{1}{3}
+\end{bmatrix} \\
+&= \begin{bmatrix}
+1 & -\tfrac{5}{3} & -\tfrac{11}{3} & \tfrac{4}{3} \\
+-6 & \tfrac{37}{9} & \tfrac{1}{9} & \tfrac{13}{9} \\
+0 & -\tfrac{17}{9} & \tfrac{10}{9} & \tfrac{4}{9} \\
+0 & -\tfrac{14}{9} & -\tfrac{5}{9} & -\tfrac{47}{9}
+\end{bmatrix}.
+\end{align*}
+
+\paragraph*{Step 2: second column.}
+Take the part of the second column of $A_1$ below the subdiagonal:
+\[
+x = \begin{bmatrix} -1.8889 \\ -1.5556 \end{bmatrix},
+\qquad
+\|x\| = 2.4470,
+\qquad
+y = \begin{bmatrix} -2.4470 \\ 0 \end{bmatrix},
+\qquad
+x - y = \begin{bmatrix} 0.5581 \\ -1.5556 \end{bmatrix}.
+\]
+Then
+\[
+\|x - y\| = \sqrt{0.5581^2 + (-1.5556)^2} = \sqrt{0.3115 + 2.4199} = \sqrt{2.7314} = 1.6526,
+\]
+\[
+u_2 = \frac{1}{1.6526}\begin{bmatrix} 0.5581 \\ -1.5556 \end{bmatrix}
+= \begin{bmatrix} 0.3377 \\ -0.9413 \end{bmatrix}.
+\]
+
+The Householder matrix is $Q_2 = I - 2u_2u_2^{T}$, where
+\[
+u_2u_2^{T} = \begin{bmatrix} 0.3377 \\ -0.9413 \end{bmatrix}
+\begin{bmatrix} 0.3377 & -0.9413 \end{bmatrix}
+= \begin{bmatrix} 0.1140 & -0.3179 \\ -0.3179 & 0.8860 \end{bmatrix},
+\]
+\[
+2u_2u_2^{T} = \begin{bmatrix} 0.2281 & -0.6357 \\ -0.6357 & 1.7719 \end{bmatrix},
+\]
+so
+\[
+Q_2 = \begin{bmatrix} 0.7719 & 0.6357 \\ 0.6357 & -0.7719 \end{bmatrix},
+\qquad
+H_2 = \begin{bmatrix} I_2 & 0 \\ 0 & Q_2 \end{bmatrix}
+= \begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 0.7719 & 0.6357 \\
+0 & 0 & 0.6357 & -0.7719
+\end{bmatrix}.
+\]
+
+Finally,
+\[
+A_2 = H_2 A_1 H_2^{T}
+= \begin{bmatrix}
+1.0000 & -1.6667 & -1.9828 & -3.3602 \\
+-6.0000 & 4.1111 & 1.0040 & -1.0444 \\
+0 & -2.4470 & -1.5029 & 2.6186 \\
+0 & 0 & 3.6186 & -2.6082
+\end{bmatrix}.
+\]
+All entries below the first subdiagonal are zero, so $A_2$ is an upper Hessenberg form of $A$.
+
+\subsubsection*{(e)}
+
+A Hessenberg matrix is a square matrix in which all the entries below the first sub-diagonal are zero.
+
+Let $H$ be an upper Hessenberg form of a symmetric matrix $A$. It is obtained by orthogonal similarity, $H = PAP^{T}$ with $P$ a product of Householder matrices, so
+\[
+H^{T} = \left(PAP^{T}\right)^{T} = P A^{T} P^{T} = PAP^{T} = H,
+\]
+and hence $H$ is symmetric.
+
+Since $H$ is symmetric, $h_{ij} = h_{ji}$. If $j > i + 1$, then $h_{ji}$ lies below the first sub-diagonal, so $h_{ji} = 0$ and therefore $h_{ij} = 0$. So all entries above the first super-diagonal are also zero.
+
+Only the main diagonal and the first sub- and super-diagonals can be nonzero, which means $H$ is tridiagonal.
+\medskip

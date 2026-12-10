@@ -1,0 +1,58 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{solution}{Solution}
+
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xfp}
+\usepackage{listings}
+
+\newcommand{\M}{533}
+\newcommand{\N}{400}
+\newcommand{\R}{400}
+\newcommand{\K}{40}
+
+\newcommand{\MN}{\fpeval{\M*\N}}
+\newcommand{\Store}[1]{\fpeval{#1*(\M+\N+1)}}
+\newcommand{\PctStored}[1]{\fpeval{round(100*#1*(\M+\N+1)/(\M*\N),1)}}
+\newcommand{\PctSaved}[1]{\fpeval{round(100-100*#1*(\M+\N+1)/(\M*\N),1)}}
+\newcommand{\Ratio}[1]{\fpeval{round(\M*\N/(#1*(\M+\N+1)),2)}}
+\newcommand{\BreakEven}{\fpeval{round(\M*\N/(\M+\N+1),1)}}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{teal},
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  showstringspaces=false
+}
+
+\begin{document}
+\begin{center}
+    {\Large \bfseries MATH 307-101 Applied Linear Algebra Winter Term 1 (Sep–Dec 2026) Project} \\
+    Student Names: Hakim Rashid, Shan Richards, Lentle Moloi, Dotun Ale \\ \hfill \today
+\end{center}
+
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{0.5cm}
+
+\input{sections/1-1-qr-without-convergence}
+\input{sections/1-2-qr-with-shift}
+\input{sections/1-3-qr-of-matrix-powers}
+\input{sections/1-4-householder-reflections}
+\input{sections/1-5-practical-qr-algorithm}
+\input{sections/2-1-outer-product-svd}
+\input{sections/2-2-image-compression}
+\end{document}

@@ -1,0 +1,94 @@
+% Question 1.3 - Shan Richards
+\setcounter{subsection}{2}
+\subsection{The QR Factorization of $A^{k+1}$}
+Let $Q_0 = Q$ and $R_0 = R$. First show that 
+\[Q_0 Q_1 \cdots Q_{k-1}A_k = AQ_0 Q_1 \cdots Q_{k-1}\] for all k $\geq$ 1. Then show that 
+
+\[(Q_0 Q_1 \cdots Q_k)(R_k \cdots R_1 R_0) = A (Q_0 Q_1 \cdots Q_{k-1})(R_{k-1} \cdots R_1 R_0)\]
+
+Finally, deduce that $(Q_0 Q_1 \cdots Q_k)(R_k \cdots R_1 R_0)$ is the QR factorization of $A^{k+1}$.
+
+
+\subsubsection*{Part 1}
+
+Let $Q_0 = Q$ and $R_0 = R$. Show that \[Q_0 Q_1 \cdots Q_{k-1}A_k = AQ_0 Q_1 \cdots Q_{k-1}\] for all k $\geq$ 1.
+\begin{proof}
+\textbf{By Induction} \newline
+\noindent Base case, $k = 1$. 
+    \begin{align*}
+        Q_0 A_1 &= Q_0(R_0Q_0) &&  A_1 = R_0Q_0  \\ 
+        &= (Q_0R_0)Q_0 \\
+        &= AQ_0    && \text{$A = Q_0R_0$} \\
+    \end{align*}
+
+\noindent Assume that that \[Q_0 Q_1 \cdots Q_{k-1}A_k = AQ_0 Q_1 \cdots Q_{k-1}\] Now we prove for the $k+1$ term. 
+
+    \begin{align*}
+        Q_0 Q_1 \cdots Q_{k-1}Q_kA_{k+1} &= Q_0 Q_1 \cdots Q_{k-1}Q_k(R_kQ_k)  && A_{k+1} = R_kQ_k \\
+        &= Q_0 Q_1 \cdots Q_{k-1}(Q_kR_k)Q_k \\
+        &= Q_0 Q_1 \cdots Q_{k-1}(A_k)Q_k    && A_k = Q_kR_k\\
+        &= (Q_0 Q_1 \cdots Q_{k-1} A_k)Q_k  \\  
+        &= (AQ_0 Q_1 \cdots Q_{k-1})Q_k         && \text{following from the inductive hypothesis} 
+    \end{align*}    
+
+    Therefore, we've shown by induction that \[Q_0 Q_1 \cdots Q_{k-1}A_k = AQ_0 Q_1 \cdots Q_{k-1}\] for all k $\geq$ 1.
+\end{proof}
+
+\subsubsection*{Part 2}
+\noindent Show that \[(Q_0 Q_1 \cdots Q_k)(R_k \cdots R_1 R_0) = A (Q_0 Q_1 \cdots Q_{k-1})(R_{k-1} \cdots R_1 R_0)\]
+\begin{proof}
+Starting from the right side of the equation and using part 1
+\begin{alignat*}{2}     
+    A (Q_0 Q_1 \cdots Q_{k-1})(R_{k-1} \cdots R_1 R_0)  &=  (Q_0 Q_1 \cdots Q_{k-1}A_k) (R_{k-1} \cdots R_1 R_0) &\qquad& \text {$A_k = Q_kR_k$}  \\
+    &= (Q_0 Q_1 \cdots Q_{k-1}) (Q_kR_k)(R_{k-1} \cdots R_1 R_0) \\   
+    &= (Q_0 Q_1 \cdots Q_{k-1}Q_k) (R_kR_{k-1} \cdots R_1 R_0)
+\end{alignat*}
+which is the left side of the equation.
+\end{proof}
+\subsubsection*{Part 3}
+
+\noindent Finally, deduce that $(Q_0 Q_1 \cdots Q_k)(R_k \cdots R_1 R_0)$ is the QR factorization of $A^{k+1}$.
+
+\noindent Using part 2:
+
+\noindent We first make the following observations: \newline
+For $k=1$
+\begin{alignat*}{2}
+(Q_0) Q_1)(R_1 R_0) &= A(Q_0)(R_0) &&  (Q_0)(R_0) = A\\
+&= AA \\
+&= A^2
+\end{alignat*}
+
+\noindent For $k=2$
+\begin{alignat*}{2}
+(Q_0 Q_1 Q_2)(R_2 R_1 R_0) &= A(Q_0Q_1)(R_1R_0) &\qquad& \text {$(Q_0Q_1)(R_1R_0)$ is the previous term, when $k=1$}  \\
+&= A (A(Q_0)(R_0)) \\
+&= A A^2 \\
+&= A^3
+\end{alignat*}
+
+\noindent For $k=3$
+\begin{alignat*}{2}
+(Q_0 Q_1 Q_2 Q_3)(R_3R_2 R_1 R_0) &= A(Q_0Q_1Q_2)(R_2R_1R_0) &\qquad& \text {$(Q_0Q_1Q_2)(R_2R_1R_0)$ is the previous $k=2$ term} \\
+&= A (A(Q_0Q_1)(R_1R_0)) \\
+&= A A^3 \\
+&= A^4
+\end{alignat*}
+
+\noindent The right side of the equation \[(Q_0 Q_1 \cdots Q_k)(R_k \cdots R_1 R_0) = A (Q_0 Q_1 \cdots Q_{k-1})(R_{k-1} \cdots R_1 R_0)\]
+can be written as a product of A and the previous term ($k-1$) of the equation. Using this observation, we can deduce the following:
+
+\begin{alignat*}{2}
+(Q_0 Q_1 \cdots Q_k)(R_k \cdots R_1 R_0) &= A(Q_0 Q_1 \cdots Q_{k-1})(R_{k-1} \cdots R_1 R_0) \\
+&= A(A (Q_0 Q_1 \cdots Q_{k-2})(R_{k-2} \cdots R_1 R_0)) \\
+&= A^2 ((Q_0 Q_1 \cdots Q_{k-2})(R_{k-2} \cdots R_1 R_0)) \\
+&= A^2 (A(Q_0 Q_1 \cdots Q_{k-3})(R_{k-3} \cdots R_1 R_0)) \\
+&= A^3 (Q_0 Q_1 \cdots Q_{k-3})(R_{k-3} \cdots R_1 R_0)\\
+\vdots  \\
+\vdots \\
+&= A^k (Q_0 )(R_0) && A = Q_0R_0 \\
+&= A^k A\\
+&= A^{k+1}
+\end{alignat*}
+
+\noindent The product of orthonormal matrices $(Q_0 Q_1 \cdots Q_k)$ results in an orthonormal matrix. While the product of upper triangular matrices $(R_{k-3} \cdots R_1 R_0)$ will be upper triangular. Therefore, by definition, $(Q_0 Q_1 \cdots Q_k)(R_{k} \cdots R_1 R_0)$ is a QR factorization. Furthermore, as shown above, $(Q_0 Q_1 \cdots Q_k)(R_{k} \cdots R_1 R_0) = A^{k+1}$. Therefore $(Q_0 Q_1 \cdots Q_k)(R_{k} \cdots R_1 R_0)$ is the QR factorization of $A^{k+1}$

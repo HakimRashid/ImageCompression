@@ -1,0 +1,139 @@
+% Question 1.1 - Shan Richards
+\setcounter{section}{1}
+\setcounter{subsection}{0}
+\subsection{Another Example}
+Apply the QR algorithm to the matrix 
+\begin{equation*}
+A = \begin{bmatrix}
+  2 & 3 \\ -1 & -2 
+\end{bmatrix}.
+\end{equation*}
+What happens? Why? \newline
+
+\medskip
+\noindent\textbf{Solution:}
+\subsubsection*{Iteration 1} 
+Let $a_1 = \begin{bmatrix} 2 \\ -1 \end{bmatrix}$
+and  $a_2 = \begin{bmatrix} 3 \\ -2 \end{bmatrix}$
+\begin{itemize}
+  \item The vector $v_1 = a_1 = \begin{bmatrix} 2 \\ -1 \end{bmatrix}$
+  \item The norm of $v_1$ is $\|v_1\| = \sqrt{5}$.
+  \item Then $q_1 = \begin{bmatrix}
+    \frac{2}{\sqrt{5}} \\ \frac{-1}{\sqrt{5}}
+  \end{bmatrix}$
+\end{itemize}
+ \noindent Find $v_2$ and $q_2$.
+
+ \begin{itemize}
+   \item Vector $v_2$ is given by 
+   \begin{align*}
+     v_2 = a_2 - \frac{a_2 \cdot q_1} {\|q_1\|^2}\,q_1
+     &= \begin{bmatrix}
+       3 \\ -2
+     \end{bmatrix} - \begin{bmatrix}
+       \frac{16}{5} \\ \frac{-8}{5}
+     \end{bmatrix} = \begin{bmatrix}
+       \frac{-1}{5} \\ \frac{-2}{5}
+     \end{bmatrix}
+     &&  {a_2 \cdot q_1 = \frac{8}{\sqrt{5}}}
+   \end{align*}
+   \item The norm  of $v_2$ is $\|v_2\| = \frac{1}{\sqrt{5}}$
+   \item Then normalizing 
+   \[
+    q_2 = \frac{1}{\frac{1}{\sqrt{5}}} \begin{bmatrix}
+       \frac{-1}{5} \\ \frac{-2}{5}
+    \end{bmatrix}
+        = \begin{bmatrix}
+          \frac{-1}{\sqrt{5}} \\ \frac{-2}{\sqrt{5}}
+        \end{bmatrix}   
+   \]  
+ \end{itemize}
+
+  \noindent So $Q_1$ and $R_1$   
+ \[
+ Q1 = \begin{bmatrix}
+   \frac{2}{\sqrt{5}} & \frac{-1}{\sqrt{5}} \\ \frac{-1}{\sqrt{5}} & \frac{-2}{\sqrt{5}}
+ \end{bmatrix}
+ \quad \text{and} \quad 
+ R_1 = \begin{bmatrix}
+   \sqrt{5} & \frac{8}{\sqrt{5}} \\ 0 & \frac{1}{\sqrt{5}}
+ \end{bmatrix} 
+ \]
+
+ \noindent And $A_1$ 
+ \[
+ A_1 = R_1 Q_1 
+     = \begin{bmatrix}
+   \sqrt{5} & \frac{8}{\sqrt{5}} \\ 0 & \frac{1}{\sqrt{5}}
+ \end{bmatrix} \begin{bmatrix}
+   \frac{2}{\sqrt{5}} & \frac{-1}{\sqrt{5}} \\ \frac{-1}{\sqrt{5}} & \frac{-2}{\sqrt{5}}
+ \end{bmatrix}
+ = \begin{bmatrix}
+   \frac{2}{5} & \frac{-21}{5} \\ \frac{-1}{5} & \frac{-2}{5}
+ \end{bmatrix} 
+ \]
+
+ \subsubsection*{Iteration 2} 
+Let $a_1 = \begin{bmatrix} \frac{2}{5} \\ \frac{-1}{5} \end{bmatrix}$
+and  $a_2 = \begin{bmatrix} \frac{-21}{5} \\ \frac{-2}{5} \end{bmatrix}$
+\begin{itemize}
+  \item The vector $v_1 = a_1 = \begin{bmatrix} \frac{2}{5} \\ \frac{-1}{5} \end{bmatrix}$
+  \item The norm of $v_1$ is $\|v_1\| =  \frac{1}{\sqrt{5}}$.
+  \item Normalizing
+  \[
+  q_1 = \frac{1}{\frac{1}{\sqrt{5}}} \begin{bmatrix} \frac{2}{5} \\ \frac{-1}{5} \end{bmatrix} = \begin{bmatrix}
+    \frac{2}{\sqrt{5}} \\ \frac{-1}{\sqrt{5}}
+  \end{bmatrix}
+  \]
+
+  \item Find v2  \begin{align*}
+     v_2 = a_2 - \frac{a_2 \cdot q_1} {\|q_1\|^2}\,q_1
+     &= \begin{bmatrix}
+       \frac{-21}{5} \\ \frac{-2}{5}
+     \end{bmatrix} - \begin{bmatrix}
+       \frac{-80}{25} \\ \frac{40}{25}
+     \end{bmatrix} = \begin{bmatrix} -1 \\ -2   \end{bmatrix}
+     &&  {a_2 \cdot q_1 = \frac{-8}{\sqrt{5}}}
+     \end{align*}
+   \item  $\|v_2\| = {\sqrt{5}}$
+   \item And $q_2$ resolves to
+\[
+    q_2  = \begin{bmatrix}
+          \frac{-1}{\sqrt{5}} \\ \frac{-2}{\sqrt{5}}
+        \end{bmatrix}   
+   \]  
+ \end{itemize} 
+
+  \noindent So $Q_2$ and $R_2$   
+ \[
+ Q_2 = \begin{bmatrix}
+   \frac{2}{\sqrt{5}} & \frac{-1}{\sqrt{5}} \\ \frac{-1}{\sqrt{5}} & \frac{-2}{\sqrt{5}}
+ \end{bmatrix}
+ \quad \text{and} \quad 
+ R_2 = \begin{bmatrix}
+   \frac{1}{\sqrt{5}} & \frac{-8}{\sqrt{5}} \\ 0 & \sqrt{5} \end{bmatrix} 
+ \]
+
+ \noindent And $A_2$ 
+ \[
+ A_2 = R_2 Q_2 
+     = \begin{bmatrix}
+   \frac{1}{\sqrt{5}} & \frac{-8}{\sqrt{5}} \\ 0 & \sqrt{5} \end{bmatrix}  \begin{bmatrix}
+   \frac{2}{\sqrt{5}} & \frac{-1}{\sqrt{5}} \\ \frac{-1}{\sqrt{5}} & \frac{-2}{\sqrt{5}}
+ \end{bmatrix}
+ = \begin{bmatrix}
+   2 & 3 \\ -1 & -2
+ \end{bmatrix}
+ \]
+
+ \paragraph{Iteration 3}
+ \[
+ A_2 = A
+\]
+The output of this 3rd iteration $Q_3$ and $R_3$, will be equal to  $Q_1$ and $R_1$ respectively. 
+
+\noindent The QR algorithm is, therefore, periodic, cycling between values of $A_k$, instead of converging. This occurs because the eigenvalues of $A$, $\lambda_1 = 1$ and  $\lambda_2 = -1$, have the same magnitude. Convergence of the QR algorithm is not guaranteed when the magnitude of the eigenvalues are not distinct:
+
+\[
+|\lambda_1| > |\lambda_2| > \cdots > |\lambda_n|
+\]

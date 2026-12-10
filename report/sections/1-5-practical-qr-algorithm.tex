@@ -1,0 +1,63 @@
+% Question 1.5 - Hakim Rashid
+\subsection{QR Algorithm with Shifts}
+
+
+In the ``Practical'' QR algorithm, the initial matrix is first converted to upper Hessenberg
+form to reduce the amount of computation in subsequent parts of the algorithm. Then,
+instead of $A_k$, a shifted matrix $A_{k-1} - \mu_k I$ is factored at each step, where
+$\mu_k$ is some eigenvalue estimate (the idea of the shifted matrix is the same as the
+one introduced in Assignment 2 for the Shifted Power Method; that is, to accelerate
+the convergence of the algorithm).
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\textwidth}
+\textbf{``Practical'' QR Algorithm}
+
+
+\medskip
+
+\textbf{Step 1:} Find an upper Hessenberg form of $A$, say $A_0$.
+
+\medskip
+
+\textbf{Step 2:} For $k = 1, 2, \ldots$
+\begin{align*}
+  \text{Pick a shift } \mu_k. \\[6pt]
+    Q_k R_k = A_{k-1} - \mu_k I
+    \qquad \text{Find the QR factorization of } A_{k-1} - \mu_k I \\[6pt]
+    A_k = R_k Q_k + \mu_k I
+    \qquad \text{Define } A_k \text{ as } = R_k Q_k + \mu_k I
+\end{align*}
+
+\end{minipage}
+}
+\end{center}
+
+Prove that for every $k \ge 1$, the matrices $A_{k-1}$ and $A_k$ have the same eigenvalues.
+
+\begin{proof}
+    Starting with
+    \begin{equation*}
+        Q_k R_k = A_{k-1} - \mu_k I
+    \end{equation*}
+    isolate to get an equation for $R_k$
+    \begin{align*}
+        &Q_k R_k = A_{k-1} - \mu_k I \\
+        &Q_k^T Q_k R_k = Q_k^T(A_{k-1} - \mu_k I) \\
+        &R_k = Q_k^TA_{k-1} - Q_k^T\mu_k I \qquad \text{Since $Q_k$ is orthogonal $Q_k^T Q_k=I$}
+    \end{align*}
+
+    Now substituting back into $A_k = R_k Q_k + \mu_k I$
+
+    \begin{align*}
+        &A_k = (Q_k^TA_{k-1} - Q_k^T\mu_k I) Q_k + \mu_k I \\
+        &A_k = Q_k^TA_{k-1} Q_k - Q_k^T\mu_k I Q_k + \mu_k I \\
+        &A_k = Q_k^TA_{k-1} Q_k - \mu_k Q_k^T I Q_k + \mu_k I \qquad \text{Since $\mu_k$ is a scalar $Q_k^T\mu_k I Q_k=\mu_k Q_k^T I Q_k$} \\
+        & A_k = Q_k^TA_{k-1} Q_k - \mu_k I + \mu_k I \qquad \text{Since $Q_k$ is orthogonal $Q_k^T I Q_k=Q_k^T Q_k=I$} \\
+        &\boxed{A_k = Q_k^TA_{k-1} Q_k \implies A_k \sim A_{k-1}}
+    \end{align*}
+
+    Since $Q_k$ is an orthogonal matrix. By the definition of similar matrices $A_k$ is similar to $A_{k-1}$. Which completes the proof
+    
+\end{proof}

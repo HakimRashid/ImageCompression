@@ -1,0 +1,45 @@
+% Question 1.2 - Shan Richards
+%----------------------------------------------------
+\setcounter{subsection}{1}
+\subsection{Using a shift}
+\begin{enumerate}[label=(\alph*)]   % (a), (b), (c)
+  \item  Prove that if $B = A + \alpha I$ then $\lambda$ is an eigenvalue of $A$ if and only if $\lambda + \alpha$ is an eigenvalue of $B$
+
+\noindent\textbf{Solution:}
+
+\begin{proof}
+Assume that $\lambda$ is an eigenvalue of A, so $\det(A - \lambda I) =0$.
+\begin{align*}
+    \det(A - \lambda I) &= \det\big ((B - \alpha I) - \lambda I \big)&& \text{$A = B - \alpha I$} \\
+    &= \det(B - \alpha I - \lambda I) \\
+    &= \det\big(B - (\alpha + \lambda) I \big) = 0        
+\end{align*}
+Therefore $\alpha + \lambda$ is an eigenvalue of $B$.
+
+\noindent Conversely, assume that $\alpha  + \lambda$ is an eigenvalue of B. then 
+\begin{align*}
+    \det\big(B - (\alpha I + \lambda) I \big) 
+    &= \det(B - \alpha I - \lambda I) \\
+    &= det ((B - \alpha I) - \lambda I) \\ && \text{$A = B - \alpha I$} \\
+    &= det(A - \lambda I) =   0        
+\end{align*}
+Therefore, $\lambda$ is an eigenvalue of $A$.
+\end{proof}
+
+
+\item Consider the matrix $A = \begin{bmatrix}
+    2 & 3 \\ -1 & -2 \end{bmatrix}$ from Section 1.1. Let $B = A + 0.9 I$. Use Python to approximate the eigenvalues of B [submit your Python code]. Then, use part (a) to get an approximation of the eigenvalues of A.  
+
+\end{enumerate}
+\noindent \textbf{Solution:}
+
+\begin{center} 
+  \includegraphics[width=0.8\linewidth]{qr_shift_output.png}
+\end{center}
+  %\caption{Figure caption}
+  %\label{fig:label}
+
+
+\noindent For k $\geq$ 2, the diagonals converge.
+
+We estimate the shifted eigenvalues as $(\lambda_1 + \alpha) \approx 1.9$ and $(\lambda_2 + \alpha) \approx -0.1$. The eigenvalues of $A$ are, therefore, approximated as $\lambda_1 \approx 1$ and $\lambda_2 \approx -1$.
